@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
-import { publicApi } from '../../services/api';
+import { useAuth } from '../../context/AuthContext';
+import api, { publicApi } from '../../services/api';
 import { fetchTemplateCards } from '../../services/templates'; // ✅ نفس مصدر البيانات
 import Skeleton from '../Skeleton/Skeleton';
 import './TemplatesCarousel.css';
@@ -31,6 +33,8 @@ const norm = (t) => ({
 
 export default function TemplatesCarousel() {
   const { t } = useLanguage();
+  const navigate = useNavigate();
+  const { user } = useAuth();
   const [templates, setTemplates] = useState([]);
   const [status, setStatus] = useState('loading');
   const [tick, setTick] = useState(0);
@@ -60,6 +64,25 @@ export default function TemplatesCarousel() {
       })
       .catch(() => setCardPv({}));
   }, []);
+
+  /* ✅ Preview → صفحة المعاينة الكاملة (نفس TemplatesPage) */
+  const handlePreview = (tpl) => {
+    navigate(`/template-preview/${tpl.id}`);
+  };
+
+  /* ✅ Select → إنشاء مسودة دعوة ثم المصمم (نفس TemplatesPage) */
+  const handleSelect = async (tpl) => {
+    if (!user) {
+      navigate('/login');
+      return;
+    }
+    try {
+      const res = await api.post(`/templates/${tpl.id}/start/`);
+      navigate(`/invitations/${res.data.invitation_id}/edit`);
+    } catch {
+      navigate('/invitations/create');
+    }
+  };
 
   /* Duplicate list once for a seamless -50% loop */
   const loop = [...templates, ...templates];
@@ -132,8 +155,8 @@ export default function TemplatesCarousel() {
                         <strong>{tpl.name}</strong>
                       </figcaption>
                       <div className="phone__actions">
-                        <button className="btn btn--gold btn--sm">{t('templates.select')}</button>
-                        <button className="btn btn--ghost btn--sm">{t('templates.preview')}</button>
+                        <button className="btn btn--gold btn--sm" onClick={() => handleSelect(tpl)}>{t('templates.select')}</button>
+                        <button className="btn btn--ghost btn--sm" onClick={() => handlePreview(tpl)}>{t('templates.preview')}</button>
                       </div>
                     </div>
                   </figure>
