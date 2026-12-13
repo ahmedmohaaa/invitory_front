@@ -1,4 +1,4 @@
-import logoImg from '../../assets/invitory-logo.jpeg';
+import logoImg from '../../assets/invitory-logo.png';
 import './Logo.css';
 
 /** 🖼️ اللوجو الرسمي — صورة مطابقة للمرفق */
