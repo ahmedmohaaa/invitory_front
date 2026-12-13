@@ -21,7 +21,8 @@ import TemplatesPage from './pages/TemplatesPage/TemplatesPage';
 import TutorialPage from './pages/TutorialPage/TutorialPage';
 import PricingPage from './pages/PricingPage/PricingPage';
 import TemplatePreviewPage from './pages/TemplatePreviewPage/TemplatePreviewPage';
-
+import PrivacyPolicy from './pages/PrivacyPolicy/PrivacyPolicy';
+import Terms from './pages/Terms/Terms';
 export default function App() {
   return (
     <BrowserRouter>
@@ -50,6 +51,8 @@ export default function App() {
 <Route path="/tutorial" element={<TutorialPage />} />
 <Route path="/pricing" element={<PricingPage />} />
 <Route path="/template-preview/:id" element={<TemplatePreviewPage />} />
+<Route path="/privacy" element={<PrivacyPolicy />} />
+<Route path="/terms" element={<Terms />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </AuthProvider>
