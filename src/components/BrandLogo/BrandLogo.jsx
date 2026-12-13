@@ -1,4 +1,5 @@
-import logoImg from '../../assets/invitory-logo.jpeg';
+// src/components/BrandLogo/BrandLogo.jsx
+import logoImg from '../../assets/invitory-logo.png';
 import './BrandLogo.css';
 
 /**
